@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -57,6 +58,106 @@ def check_ranks(rankings, scenarios):
                 rank[country] = counts[country]
                 last[country] = score
             check(row[domestic_key], rank[country], row["选手"] + domestic_key)
+
+
+def check_annual_and_web(players, rankings, scenarios):
+    countries = {p["player_id"]: p["country"] for p in players}
+    by_name = {p["name"]: p for p in players}
+    public_ranks = {r["选手"]: r for r in rankings}
+    if any(code in {"hk", "mo", "tw"} for code in countries.values()):
+        raise ValueError("Unexpected separate country group")
+    annual = read("annual_scenarios")
+    by_year = defaultdict(list)
+    lookup = {}
+    baseline = {}
+    for r in annual:
+        pid, sc, year = r["player_id"], r["scenario"], int(r["year"])
+        key = (pid, year, sc)
+        if key in lookup or pid not in countries or sc not in scenarios:
+            raise ValueError(f"Unknown or repeated annual key: {key}")
+        lookup[key] = r
+        by_year[year, sc].append(r)
+        if sc == "base":
+            baseline[pid, year] = {k: v for k, v in r.items() if k != "scenario"}
+        check(float(r["event_points"]) + float(r["ladder_points"]), r["points"], key)
+    base_csv = {(r["player_id"], int(r["year"])): r for r in read("annual")}
+    if baseline != base_csv:
+        raise ValueError("Base annual CSV disagrees with annual scenarios")
+
+    for (year, sc), records in by_year.items():
+        # Compute independent ranks from the number of strictly higher exact scores.
+        hist = defaultdict(Counter)
+        for r in records:
+            hist[countries[r["player_id"]]][Decimal(r["points"])] += 1
+        expected = {}
+        for country, scores in hist.items():
+            position = 1
+            for score, count in sorted(scores.items(), reverse=True):
+                expected[country, score] = str(position)
+                position += count
+        for r in records:
+            country = countries[r["player_id"]]
+            rank = expected[country, Decimal(r["points"])] if country not in ("", "unknown") else ""
+            if rank != r["domestic_rank"]:
+                raise ValueError(f"Annual domestic rank: {year} / {sc} / {r['player_id']}")
+    page = (DATA.parent / "index.html").read_text(encoding="utf-8")
+    match = re.search(r'<script id="dataset" type="application/json">(.*?)</script>', page, re.S)
+    cards = json.loads(match[1])["people"]
+    if len(cards) != len(players) or {c[0] for c in cards} != set(by_name):
+        raise ValueError("Website player coverage differs")
+    seen_years = set()
+    for card in cards:
+        name = card[0]
+        p, ranks = by_name[name], public_ranks[name]
+        if card[1] != p["country"] or p["country"] != ranks["国家或地区"]:
+            raise ValueError(f"Country differs for {name}")
+        for i, sc in enumerate(scenarios):
+            if str(card[9][i] or "") != ranks[sc + "国内排名"]:
+                raise ValueError(f"Website domestic rank: {name} / {sc}")
+        for year, values in card[10]:
+            for i, v in enumerate(values):
+                if v is None:
+                    continue
+                key = (p["player_id"], year, scenarios[i])
+                r = lookup[key]
+                if int(r["world_rank"]) != v[1] or r["domestic_rank"] != str(v[2] or ""):
+                    raise ValueError(f"Website annual rank: {key}")
+                check(v[0], r["points"], key)
+                seen_years.add(key)
+    if seen_years != set(lookup):
+        raise ValueError("Website annual coverage differs")
+
+
+def check_team_records(ledger, unranked):
+    page = (DATA.parent / "index.html").read_text(encoding="utf-8")
+    match = re.search(r'<script id="dataset" type="application/json">(.*?)</script>', page, re.S)
+    dataset = json.loads(match[1])
+    cols = ["team_source_label", "team_official_name", "team_name_zh", "team_type"]
+    indexed = {row["record_id"]: row for row in ledger}
+    seen = set()
+    for row in ledger + unranked:
+        values = [row[k] for k in cols]
+        sources = row["team_name_sources"].split(" | ") if row["team_name_sources"] else []
+        if any(values) and (not values[1] or not values[3] or not sources):
+            raise ValueError(f"Incomplete team provenance: {row['record_id']}")
+        if any(not u.startswith("https://") for u in sources):
+            raise ValueError(f"Invalid team source: {row['record_id']}")
+    for card in dataset["people"]:
+        for record in card[5]:
+            record_id, team = record[10:12]
+            if record_id in seen:
+                raise ValueError(f"Duplicate website event: {record_id}")
+            seen.add(record_id)
+            row = indexed[record_id]
+            if team is None:
+                if row["team_type"]:
+                    raise ValueError(f"Missing team in website: {record_id}")
+                continue
+            entry = dataset["team_entries"][team]
+            if entry[:4] != [row[k] for k in cols] or entry[4] != row["team_name_sources"].split(" | "):
+                raise ValueError(f"Website team and CSV differ: {record_id}")
+    if seen != set(indexed):
+        raise ValueError("Website event coverage differs")
 
 
 def main():
@@ -133,7 +234,9 @@ def main():
             check(score, by_name[name][scenario + "分数"], f"{name} / {scenario}")
         if p["world_rank"] != by_name[name]["base全球排名"] or p["domestic_rank"] != by_name[name]["base国内排名"]:
             raise ValueError(f"Inconsistent base ranks for {name}")
+    check_team_records(ledger, unranked)
     check_ranks(rankings, scores)
+    check_annual_and_web(players, rankings, [k[:-2] for k in rankings[0] if k.endswith("分数")])
     print(f"OK: {len(players)} players, {len(ledger) + len(unranked)} records, "
           f"{len(snapshots)} GTR rows, {len(scores)} scenarios.")
 

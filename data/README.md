@@ -4,16 +4,17 @@
 
 | 文件 | 如何核对 |
 | --- | --- |
-| players.csv | 基准世界及国内排名、生涯总分、赛事六类分项、奖项、天梯与 GTR。country 为地区代码，unknown 表示归属未确定。 |
-| rankings.csv | 原版榜单导出。每套规则各有分数、世界排名和国内排名。世界名次保留发布版同分选手的排列顺序。国内名次按精确得分并列、随后跳号，归属待定者留空。 |
-| events.csv | 正分选手的 9,503 条记录。record_id 标识记录，entry_type 区分赛事结果、个人奖项及参赛观察，scenario_bucket 区分核心赛事、其他赛事和奖项。source、event_url、other_sources 通往对应的公开依据。 |
+| players.csv | 基准世界及国内排名、生涯总分、赛事六类分项、奖项、天梯与 GTR。country 为项目归类代码，中国内地及香港、澳门、台湾选手均使用 cn，unknown 表示归属未确定。 |
+| rankings.csv | 生涯榜单导出。每套规则各有分数、世界排名和国内排名。世界名次保留发布版同分选手的排列顺序。国内名次按精确得分并列、随后跳号，归属待定者留空。 |
+| events.csv | 正分选手的 9,503 条记录。record_id 标识记录，entry_type 区分赛事结果、个人奖项及参赛观察，scenario_bucket 区分核心赛事、其他赛事和奖项。source、event_url、other_sources 通往对应的公开依据。event_edition 是该届赛事清单名称，team_source_label 保留源表队名，team_official_name 为项目采用的英文称谓或队伍原名，team_name_zh 为项目中文译名；当届来源的称谓不同则在网页另列原称，team_type 标记代表队、赛事队伍或双人组合，team_name_sources 指向相关依据。资料缺失的字段留空。参赛队伍与选手生涯国内排名分别记录。 |
 | unranked_records.csv | 63 名未进入正分榜选手的 86 条零分记录。可用 record_id 定位历史依据。 |
 | annual.csv | 2016 至 2026 年有积分的选手年度。points 等于当年赛事与天梯之和，赛事列含奖项。world_rank 与 domestic_rank 对应当年。基准榜每位选手的各年合计加上 GTR 快照等于生涯总分。 |
+| annual_scenarios.csv | 9 套情景逐年得分及世界、国内排名，scenario 为情景代码，精确同分者国内并列。 |
 | compensation_awards.csv | 逐人列出 25 条补偿奖项份额。shared 标识共享，total_points 为整个名额分值，points 为该人的份额，该份额已记入赛事账本。 |
 | contribution.csv | 团体赛单打、双打胜平负、等效局数、队内最大局数、活跃度及质量系数。complete 表示原数据对完整性的标注。 |
 | ladder_yearly_source.csv | 510 条按选手和年份归集的历史天梯记录。raw_points 与 count 分别是原始积分和前十次数。 |
 | ladder_seasons.csv | 2026 年 9 月、10 月的 20 条赛季前十原始名次。与历史年度表合计即可复算天梯得分。player_id 为空的名次只保留来源记录。 |
-| gtr_snapshot.csv、gtr_rules.json | 固定 2026-11-11 的完整 1,000 行源榜。相同原始分 raw_R 共用最前的竞争名次，JSON 给出节点及逐段三次多项式系数。[RoyaleAPI GTR](https://royaleapi.com/players/gtr) |
+| gtr_snapshot.csv、gtr_rules.json | 固定 2026-11-11 的完整 1,000 行源榜。country_source_label 是源表地区标记，project_country 是项目归类。相同原始分 raw_R 共用最前的竞争名次，JSON 给出节点及逐段三次多项式系数。[RoyaleAPI GTR](https://royaleapi.com/players/gtr) |
 | scoring_rules.json | 分类参考基准、名次系数、天梯前十分值、贡献及胜率微调规则。 |
 | winrate_sources.csv、winrate_strata.csv、winrate.csv | 依次提供公开账号累计和赛事胜负来源、按统计单位划分的职业胜率样本、个人和账号加成及最终倍率。空白表示来源未提供该项。 |
 
