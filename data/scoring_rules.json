@@ -1,0 +1,93 @@
+{
+  "scenarios": {
+    "base": "基准：GTR上限20分（含已登记奖项）",
+    "major": "大赛优先：非世界赛分项（含天梯、GTR）×0.75，GTR有效上限15分",
+    "broad": "巡回加强：非世界赛分项（含天梯、GTR）×1.25，GTR有效上限25分",
+    "gtr15": "仅GTR上限15分，其余使用基准权重",
+    "official_ladder": "核心赛事＋天梯：无MVP／补偿分",
+    "official_priority": "官方优先：其余赛事及MVP仅保留10%",
+    "official_events": "仅核心赛事：无天梯／GTR／MVP",
+    "base_winrate": "基准＋胜率微调（总上限5%）",
+    "official_ladder_winrate": "核心＋天梯/GTR＋胜率微调（总上限5%）"
+  },
+  "base_weights": {
+    "world_solo": 100,
+    "ccgs": 35,
+    "world_team": 30,
+    "prepro": 25,
+    "regional": 8,
+    "monthly": 16,
+    "station": 10,
+    "wcg_solo": 20,
+    "wcg_region": 8,
+    "asian_demo": 15,
+    "national": 4,
+    "national_solo": 10,
+    "community_solo": 4,
+    "community_team": 4,
+    "minor_solo": 2,
+    "minor_team": 1,
+    "mvp_world": 8.0,
+    "mvp_regional": 3.84,
+    "mvp_national": 2.0,
+    "excluded": 0
+  },
+  "result_multipliers": {
+    "1": 1,
+    "2": 0.45,
+    "3": 0.25,
+    "4": 0.2,
+    "3-4": 0.2,
+    "5-6": 0.08,
+    "7-8": 0.04,
+    "5-8": 0.04,
+    "MVP": 1,
+    "5": 0.08,
+    "6": 0.08,
+    "7": 0.04,
+    "8": 0.04,
+    "1-2": 0.45,
+    "1-4": 0.2
+  },
+  "ledger_formula": "max(B*M*C,P)*A",
+  "ladder": {
+    "rank_points": {
+      "1": 25,
+      "2": 18,
+      "3": 15,
+      "4": 12,
+      "5": 10,
+      "6": 8,
+      "7": 6,
+      "8": 4,
+      "9": 2,
+      "10": 1
+    },
+    "model_multiplier": 0.12,
+    "source": "https://royaleapi.com/players/leaderboard_history/player?lang=en",
+    "method_source": "https://help.royaleapi.com/en/badges_ladder_history.html",
+    "display_note": "同一选手同赛季多个账号进入前十，各账号名次分别累加到本人；同账号同季重复采集仅计一次。当前RoyaleAPI个人汇总已包含多号名次，汇总值只接入一次，不再额外叠加。",
+    "coverage_note": "当前保留的是来源按人汇总快照，不含完整的逐季账号名次表；不能由总积分反推出每季账号、前五次数或逐季去重明细。"
+  },
+  "contribution": {
+    "rule": "当届已核注册完全未上场C=.1；教练或当季未注册0；仅名册出场未知.6；确认出场无有效统计.8；局部观测按所披露模型估计；完整个人及队内统计用精确C。",
+    "coefficients": {
+      "registered_dnp": 0.1,
+      "nonplayer_or_not_registered": 0,
+      "roster_only_unknown_appearance": 0.6,
+      "confirmed_appearance_no_effective_complete_stat": 0.8
+    },
+    "partial": "有局部本人统计按已披露模型估算；不标为完整精确值",
+    "complete": "完整统计按实际1v1、半权重2v2及当届队内出场基准计算，保留精确C；不套默认值"
+  },
+  "winrate": {
+    "formula": "职业各单位分层：p=(W+10)/(W+L+20)，强度=clip((p-0.5)/0.25,0,1)，可靠度=n/(n+50)；有效分层按等效样本加权，上限3.75%。账号：clip((W/(W+L)-0.5)/0.25,0,1)×n/(n+1000)，上限1.25%。总倍率=1+职业加成+账号加成。",
+    "gates": {
+      "minimum_professional_effective_sample": 20,
+      "minimum_account_decided_games": 100
+    },
+    "unit_policy": "整场与实际1v1单局分别计算；2v2不混入个人胜率。各范围先去重；全年表覆盖的子赛事不相加。",
+    "annual_policy": "各年原始分项不重分摊；微调作为生涯未分配增量单列。",
+    "missing_data_policy": "缺少某一类数据时该分量中性，不负向扣分。"
+  }
+}
