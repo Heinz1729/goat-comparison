@@ -1034,9 +1034,6 @@ v21-c0a92fa2173ce244,explicit_series,0,,0,0,0.5,0,0,0
 v21-18f5384d58bcb1bb,one_v_one_games,0,,0,0,0.5,0,0,0
 v21-18f5384d58bcb1bb,provider_reported_games,0,,0,0,0.5,0,0,0
 v21-18f5384d58bcb1bb,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:4de6524b67009130,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:4de6524b67009130,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:4de6524b67009130,explicit_series,0,,0,0,0.5,0,0,0
 cr:a51b11d31e60ac63,one_v_one_games,10,,12,22,0.47619047619047616,0,0.3055555555555556,0.0
 cr:a51b11d31e60ac63,provider_reported_games,0,,0,0,0.5,0,0,0
 cr:a51b11d31e60ac63,explicit_series,0,,0,0,0.5,0,0,0
@@ -2570,9 +2567,6 @@ v21-73d5b2f4ba82d59c,explicit_series,0,,0,0,0.5,0,0,0
 v23-c9c04ff12f31e824,one_v_one_games,0,,0,0,0.5,0,0,0
 v23-c9c04ff12f31e824,provider_reported_games,0,,0,0,0.5,0,0,0
 v23-c9c04ff12f31e824,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:cda27bcb0c517d96,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:cda27bcb0c517d96,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:cda27bcb0c517d96,explicit_series,0,,0,0,0.5,0,0,0
 v26-013a10960775a448,one_v_one_games,8,,6,14,0.5294117647058824,0.11764705882352944,0.21875,0.025735294117647065
 v26-013a10960775a448,provider_reported_games,0,,0,0,0.5,0,0,0
 v26-013a10960775a448,explicit_series,0,,0,0,0.5,0,0,0
@@ -2735,9 +2729,6 @@ cr:b979373297b669bc,explicit_series,0,,0,0,0.5,0,0,0
 v21-64fc388fa13fc284,one_v_one_games,0,,0,0,0.5,0,0,0
 v21-64fc388fa13fc284,provider_reported_games,0,,0,0,0.5,0,0,0
 v21-64fc388fa13fc284,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:093b25166f45537a,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:093b25166f45537a,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:093b25166f45537a,explicit_series,0,,0,0,0.5,0,0,0
 v21-47c32c01d6db6719,one_v_one_games,0,,0,0,0.5,0,0,0
 v21-47c32c01d6db6719,provider_reported_games,0,,0,0,0.5,0,0,0
 v21-47c32c01d6db6719,explicit_series,0,,0,0,0.5,0,0,0
@@ -3344,12 +3335,6 @@ v29-aa-b9290c80050513b616ae,explicit_series,0,,0,0,0.5,0,0,0
 v29-aa-e3d1f18e70b750fd226d,one_v_one_games,0,,0,0,0.5,0,0,0
 v29-aa-e3d1f18e70b750fd226d,provider_reported_games,0,,0,0,0.5,0,0,0
 v29-aa-e3d1f18e70b750fd226d,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:7cf590480d298801,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:7cf590480d298801,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:7cf590480d298801,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:cc29bde9dfcaf957,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:cc29bde9dfcaf957,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:cc29bde9dfcaf957,explicit_series,0,,0,0,0.5,0,0,0
 v20-e4c240813c54eaca,one_v_one_games,31,,31,62,0.5,0,0.5535714285714286,0.0
 v20-e4c240813c54eaca,provider_reported_games,0,,0,0,0.5,0,0,0
 v20-e4c240813c54eaca,explicit_series,0,,0,0,0.5,0,0,0
@@ -5039,9 +5024,6 @@ v21-d7cfef2f9e7a96bd,explicit_series,0,,0,0,0.5,0,0,0
 v21-91b6aa0ec07f78dc,one_v_one_games,0,,0,0,0.5,0,0,0
 v21-91b6aa0ec07f78dc,provider_reported_games,0,,0,0,0.5,0,0,0
 v21-91b6aa0ec07f78dc,explicit_series,0,,0,0,0.5,0,0,0
-fa-account:be6f6f6ccd933fbd,one_v_one_games,0,,0,0,0.5,0,0,0
-fa-account:be6f6f6ccd933fbd,provider_reported_games,0,,0,0,0.5,0,0,0
-fa-account:be6f6f6ccd933fbd,explicit_series,0,,0,0,0.5,0,0,0
 v25-a32c1b27663386fb,one_v_one_games,0,,0,0,0.5,0,0,0
 v25-a32c1b27663386fb,provider_reported_games,0,,0,0,0.5,0,0,0
 v25-a32c1b27663386fb,explicit_series,0,,1,2,0.47619047619047616,0,0.038461538461538464,0.0

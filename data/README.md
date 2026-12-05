@@ -1,12 +1,13 @@
 # 皇室战争榜单数据字典
 
-统计截止 2026-11-15。用 Python 3 在仓库根目录运行 `python data/verify.py`，即可离线核对 2,725 名选手的九套规则得分。以 Mohamed Light 为例，在 players.csv 查到其 player_id 后，可用该标识在赛事、年度、天梯与胜率表中筛选同一人。
+统计截止 2026-11-15。用 Python 3 在仓库根目录运行 `python data/verify.py`，即可离线核对 2,719 名选手的九套规则得分。以 Mohamed Light 为例，在 players.csv 查到其 player_id 后，可用该标识在赛事、年度、天梯与胜率表中筛选同一人。
 
 | 文件 | 如何核对 |
 | --- | --- |
 | players.csv | 基准世界及国内排名、生涯总分、赛事六类分项、奖项、天梯与 GTR。country 为项目归类代码，中国内地及香港、澳门、台湾选手均使用 cn，unknown 表示归属未确定。 |
 | rankings.csv | 生涯榜单导出。每套规则各有分数、世界排名和国内排名。世界名次保留发布版同分选手的排列顺序。国内名次按精确得分并列、随后跳号，归属待定者留空。 |
-| events.csv | 正分选手的 9,503 条记录。record_id 标识记录，entry_type 区分赛事结果、个人奖项及参赛观察，scenario_bucket 区分核心赛事、其他赛事和奖项。source、event_url、other_sources 通往对应的公开依据。event_edition 是该届赛事清单名称，team_source_label 保留源表队名，team_official_name 为项目采用的英文称谓或队伍原名，team_name_zh 为项目中文译名；当届来源的称谓不同则在网页另列原称，team_type 标记代表队、赛事队伍或双人组合，team_name_sources 指向相关依据。资料缺失的字段留空。参赛队伍与选手生涯国内排名分别记录。 |
+| events.csv | 正分选手的 9,491 条记录。record_id 标识记录，entry_type 区分赛事结果、个人奖项及参赛观察，scenario_bucket 区分核心赛事、其他赛事和奖项。source、event_url、other_sources 通往对应的公开依据。event_edition 是该届赛事清单名称，team_source_label 保留源表队名，team_official_name 为项目采用的英文称谓或队伍原名，team_name_zh 为项目中文译名；当届来源的称谓不同则在网页另列原称，team_type 标记代表队、赛事队伍或双人组合，team_name_sources 指向相关依据。资料缺失的字段留空。参赛队伍与选手生涯国内排名分别记录。 |
+| crl_alias_corrections.csv | 6 个旧账号及 12 条剔除记录与正档的逐条映射，含账号标识、来源及剔除理由。重复的赛事分不转入正档；已确认的账号胜率证据只保留一份，归正档用于两套胜率情景。 |
 | unranked_records.csv | 63 名未进入正分榜选手的 86 条零分记录。可用 record_id 定位历史依据。 |
 | annual.csv | 2016 至 2026 年有积分的选手年度。points 等于当年赛事与天梯之和，赛事列含奖项。world_rank 与 domestic_rank 对应当年。基准榜每位选手的各年合计加上 GTR 快照等于生涯总分。 |
 | annual_scenarios.csv | 9 套情景逐年得分及世界、国内排名，scenario 为情景代码，精确同分者国内并列。 |
